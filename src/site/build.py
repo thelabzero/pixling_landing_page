@@ -30,7 +30,7 @@ wr(os.path.join(PUB, 'assets', 'fonts.css'), rd(ROOT, 'src', 'page', 'fonts.css'
 NAV = [('about', 'about')]
 def navleft(cur, root): return ''.join(f'<a class="lnk{" on" if s == cur else ""}" href="{root}{s}">{t}</a>' for s, t in NAV)
 FOOT = [('about', 'about'), ('faq', 'faq'), ('privacy', 'privacy')]
-def footnav(root): return f'<a href="{root}">home</a>' + ''.join(f'<a href="{root}{s}">{t}</a>' for s, t in FOOT)
+def footnav(root): return f'<a href="{root}">home</a>' + ''.join(f'<a href="{root}{s}">{t}</a>' for s, t in FOOT)+'<a href="https://www.instagram.com/getpixling/" target="_blank" rel="noopener me">instagram</a>'
 ARROW = '<span class="arr step sm"><canvas class="px-arrow" width="7" height="7" style="width:14px;height:14px"></canvas></span>'
 def cta(root): return (f'<div class="cta2 step lg"><div><div class="eyebrow">pre-order · dino by pixling</div><h2>Bring Dino home<span class="sp">.</span></h2>'
     f'<p>Reserve yours and we will write the moment pre-orders open, with the price and shipping date. Nothing to pay today.</p></div>'

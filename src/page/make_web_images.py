@@ -2,10 +2,12 @@
 
 The renders use a shadow catcher, so the floor is semi-transparent. Its alpha is faded to zero
 towards the image edges so no rectangle shows on the page; fully opaque pixels (Dino) stay untouched."""
-import os
+import os, json
 from PIL import Image, ImageChops
 SRC, DST = 'assets/renders', 'public/assets'
 SIZES = {'dino_hero': 1100, 'dino_front_blank': 1100, 'dino_back': 800, 'dino_exploded': 1400, 'dino_cta_look': 1100}
+for c in json.load(open('src/page/colours.json')):   # pre-order colour picker renders (cad/render/make_colour_jobs.py)
+    SIZES['dino_cta_look_' + c['slug']] = 1100; SIZES['dino_front_blank_' + c['slug']] = 1100
 os.makedirs(DST, exist_ok=True)
 
 def edge_mask(W, H, n=200):

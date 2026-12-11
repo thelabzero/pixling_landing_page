@@ -2,3 +2,11 @@
 __pycache__/
 .venv/
 *.blend1
+
+# regenerable / unreleased render and CAD working files (only the web-sized images in public/assets ship)
+preview_r06/
+assets/renders_r06/
+cad/r06/
+assets/renders/dino_cta_look_*-*.png
+assets/renders/dino_front_blank_*-*.png
+.DS_Store

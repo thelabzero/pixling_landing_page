@@ -1,0 +1,8 @@
+[
+ {"slug": "midnight-black",  "name": "Midnight Black",  "hex": "#292929"},
+ {"slug": "ivory-white",     "name": "Ivory White",     "hex": "#EEE2CA"},
+ {"slug": "sage-green",      "name": "Sage Green",      "hex": "#8B9D77"},
+ {"slug": "lavender-purple", "name": "Lavender Purple", "hex": "#B2A0CB"},
+ {"slug": "peach-coral",     "name": "Peach Coral",     "hex": "#DF896D"},
+ {"slug": "ocean-blue",      "name": "Ocean Blue",      "hex": "#286A9B"}
+]

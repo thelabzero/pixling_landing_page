@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://pixling.dino.zerolab.in/assets/og-image.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://pixling.dino.zerolab.in/#org","name":"Pixling","url":"https://pixling.dino.zerolab.in/"},
+{"@type":"Organization","@id":"https://pixling.dino.zerolab.in/#org","name":"Pixling","url":"https://pixling.dino.zerolab.in/","sameAs":["https://www.instagram.com/getpixling/"]},
 {"@type":"WebSite","@id":"https://pixling.dino.zerolab.in/#site","url":"https://pixling.dino.zerolab.in/","name":"Pixling","publisher":{"@id":"https://pixling.dino.zerolab.in/#org"}}
 ]}
 </script>
@@ -278,6 +278,19 @@ section.promise{padding:40px 0 100px}
 .cta input:focus{outline:2px solid var(--teal)}
 .cta input:user-invalid{outline:2px solid #c9766b}
 .cta .msg{font-family:var(--mono);font-size:12px;color:var(--muted);margin:-50px 0 64px;min-height:14px}
+/* colour picker: stepped swatches, selected one is framed in teal; the Dino preview on the right follows */
+.cta form fieldset.clr{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}
+.cta .clr legend{display:flex;gap:10px;align-items:baseline;padding:0;margin-bottom:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.cta .clr legend b{font-weight:500;font-size:14px;color:var(--cream)}
+.cta .swrow{display:flex;flex-wrap:wrap;gap:8px}
+.cta form label.sw{position:relative;display:block;width:44px;height:44px;flex:none;gap:0;cursor:pointer}
+.cta .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;z-index:2;background:none}
+.cta .sw .ring{position:absolute;inset:0;background:rgba(252,248,240,.14);transition:background .12s steps(2)}
+.cta .sw .dot{position:absolute;inset:4px;background:var(--c)}
+.cta .sw:hover .ring{background:rgba(252,248,240,.42)}
+.cta .sw input:checked~.ring{background:var(--teal)}
+.cta .sw:has(input:focus-visible){outline:2px solid var(--cream);outline-offset:3px}
+.cta .clr .clr-note{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0;max-width:none}
 .cta .pair{display:flex;align-items:flex-end;justify-content:center;gap:26px}
 .cta .pair .a{width:250px;margin-bottom:-26px}
 .cta .pair .b{width:120px;margin-bottom:24px}
@@ -541,12 +554,17 @@ footer a:hover{color:var(--teal)}
       <p>For your desk, your shelf, or the spot next to your monitor. Reserve yours now and we'll write the moment pre-orders open, with the price and shipping date.</p>
       <div class="box">
         <div><span class="mono">in the box</span>Dino · USB-C cable</div>
-        <div><span class="mono">colour</span>matte black · more later</div>
+        <div><span class="mono">colour</span><span id="boxClr" style="font-size:inherit;color:inherit;margin:0;display:inline">Midnight Black</span></div>
         <div><span class="mono">price</span>coming soon</div>
       </div>
       </div>
       <!-- Submissions go to PostHog as the event pixling_waitlist_submit (see the tracking script at the end of the page). -->
       <form id="wl">
+        <fieldset class="clr full">
+          <legend><span>colour</span><b id="clrName">Midnight Black</b></legend>
+          <div class="swrow" role="radiogroup" aria-label="Choose your Dino colour"><!--SWATCHES--></div>
+          <p class="clr-note">Pick the one you'd like. We'll confirm which colours are available when pre-orders open.</p>
+        </fieldset>
         <label><span>name</span><input type="text" name="name" placeholder="your name" required autocomplete="name" maxlength="80"></label>
         <label><span>email</span><input type="email" name="email" placeholder="you@email.com" required autocomplete="email"></label>
         <label class="full"><span>mobile <i>optional</i></span><input type="tel" name="mobile" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ]{10,15}" title="10-digit mobile number, with or without +91"></label>
@@ -566,9 +584,9 @@ footer a:hover{color:var(--teal)}
         </div>
       </div>
     </div>
-    <div class="cta-right"><div class="ctaprod" id="ctaImg" data-quad="29.71,38.37 51.77,40.41 51.76,55.16 29.89,52.09">
+    <div class="cta-right"><div class="ctaprod" id="ctaImg" data-quad="31.81,33.22 54.40,34.84 54.36,49.89 31.98,47.21">
       <div class="ctabob">
-        <img src="assets/dino_cta_look.webp" width="1100" height="1100" alt="Dino looking at the form" loading="lazy">
+        <img src="assets/dino_cta_look_midnight-black.webp" width="1100" height="1100" alt="Dino looking at the form" loading="lazy">
         <div class="qscr"><canvas id="ctaScreen"></canvas></div>
       </div>
     </div></div>
@@ -577,7 +595,7 @@ footer a:hover{color:var(--teal)}
   <footer>
     <span>© 2026 Pixling</span>
     <canvas id="wordmark2" data-fg="#282020" data-bit="0.5"></canvas>
-    <div class="soc"><a href="about">about</a><a href="faq">faq</a><a href="privacy">privacy</a></div>
+    <div class="soc"><a href="about">about</a><a href="faq">faq</a><a href="privacy">privacy</a><a href="https://www.instagram.com/getpixling/" target="_blank" rel="noopener me">instagram</a></div>
   </footer>
 </div>
 </main>
@@ -813,10 +831,26 @@ const ctaValid=()=>[...wl.elements].every(e=>!e.willValidate||e.validity.valid);
 const ctaRest=()=>ctaValid()?CTAM.excited:CTAM.watch;
 function ctaMood(spec,ms,after){if(!ctaP)return;clearTimeout(ctaMoodT);PXL_DINO.set(ctaP,spec);
   if(ms)ctaMoodT=setTimeout(()=>PXL_DINO.set(ctaP,after?after():ctaRest()),ms);}
-const CTA_LOOK={src:'assets/dino_cta_look.webp',quad:ctaBox?ctaBox.dataset.quad:'',alt:'Dino looking at the form'};
+/* pre-order colours (src/page/colours.json): each colour has its own pair of renders from the same camera, so the live screen overlay still lines up */
+const COLOURS=/*COLOURS*/[];
+let clr=COLOURS[0];
+const ctaPre=u=>{const i=new Image();i.src=u;};
+const CTA_LOOK={get src(){return 'assets/dino_cta_look_'+clr.slug+'.webp';},quad:ctaBox?ctaBox.dataset.quad:'',alt:'Dino looking at the form'};
 /* front view (same render as the product shots): the screen is an upright rectangle */
-const CTA_FRONT={src:'assets/dino_front_blank.webp',quad:'34.86,38.81 65.20,38.81 65.20,53.95 34.86,53.95',alt:'Dino, facing you'};
-if(ctaBox){const pre=new Image();pre.src=CTA_FRONT.src;}
+const CTA_FRONT={get src(){return 'assets/dino_front_blank_'+clr.slug+'.webp';},quad:'34.66,34.82 65.34,34.82 65.28,50.13 34.72,50.13',alt:'Dino, facing you'};
+if(ctaBox)ctaPre(CTA_FRONT.src);
+/* choose a colour: tick the swatch, rename it in the form, and swap the preview (look pose while filling in, front pose once reserved) */
+function setColour(slug,o){o=o||{};const c=COLOURS.find(x=>x.slug===slug);if(!c)return;
+  const changed=c!==clr;clr=c;
+  const f=document.getElementById('wl'),r=f&&f.querySelector('input[name=colour][value="'+c.slug+'"]');if(r)r.checked=true;
+  const nm=document.getElementById('clrName');if(nm)nm.textContent=c.name;
+  const bx=document.getElementById('boxClr');if(bx)bx.textContent=c.name;
+  if(ctaBox){const im=ctaBox.querySelector('img'),to=ctaBox.classList.contains('front')?CTA_FRONT:CTA_LOOK,want=to.src;
+    if(im&&!im.src.endsWith(want)){const p=new Image();
+      p.onload=()=>{if((ctaBox.classList.contains('front')?CTA_FRONT:CTA_LOOK).src===want){im.src=want;ctaFit();}};p.src=want;}
+    ctaPre(ctaBox.classList.contains('front')?CTA_LOOK.src:CTA_FRONT.src);}
+  if(changed&&o.user){pxl('colour_select',{colour:c.name,colour_slug:c.slug,colour_hex:c.hex});ctaMood(CTAM.happy,1100);ctaHop();}
+}
 const ctaCard=document.querySelector('.cta');let ctaLoopT=0,ctaHeartT=0;
 const ctaHeartUrls=['#2F9083','#C7EAFF'].map(col=>{const rows=['.##.##.','#######','#######','.#####.','..###..','...#...'],cv=document.createElement('canvas');
   cv.width=7;cv.height=6;const c=cv.getContext('2d');c.fillStyle=col;rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')c.fillRect(x,y,1,1);}));return cv.toDataURL();});
@@ -853,7 +887,8 @@ function showReserved(name,email,fresh){
   const first=(name||'').trim().split(/\s+/)[0]||'friend';
   document.getElementById('doneName').textContent=first;
   const line=document.getElementById('doneLine');
-  if(email){line.textContent='';line.append('Your Dino is reserved. We\'ll email ');const b=document.createElement('b');b.textContent=email;line.append(b,' when pre-orders open, with the price and shipping date. Nothing to pay today.');}
+  if(!email)line.textContent='Your '+clr.name+' Dino is reserved. We\'ll write when pre-orders open, with the price and shipping date. Nothing to pay today.';
+  if(email){line.textContent='';line.append('Your '+clr.name+' Dino is reserved. We\'ll email ');const b=document.createElement('b');b.textContent=email;line.append(b,' when pre-orders open, with the price and shipping date. Nothing to pay today.');}
   wl.hidden=true;msg.textContent='';doneBox.hidden=false;
   ctaReserved(true,fresh);
   if(ctaP){clearTimeout(ctaMoodT);clearTimeout(ctaOutT);PXL_DINO.set(ctaP,fresh?{key:'pet',once:true,then:CTAM.love}:CTAM.love);}
@@ -861,7 +896,7 @@ function showReserved(name,email,fresh){
   const tb=document.querySelector('.topbar .tbbtn');if(tb){tb.classList.add('is-reserved');tb.firstChild.textContent='reserved ';tb.setAttribute('href','#preorder');}
   if(fresh){confetti();const im=document.getElementById('ctaImg');if(im&&window.PXL_DINO)PXL_DINO.hop(im);
     ctaCard.scrollIntoView({behavior:'smooth',block:'center'});}
-  try{localStorage.setItem('pixling_reserved',JSON.stringify({n:first}));}catch(_){}
+  try{localStorage.setItem('pixling_reserved',JSON.stringify({n:first,c:clr.slug}));}catch(_){}
 }
 document.getElementById('shareBtn').addEventListener('click',async()=>{
   const url=location.href.split('#')[0],b=document.getElementById('shareBtn');pxl('share_click');
@@ -881,10 +916,10 @@ if(wl){let started=false,t0=0;const filled=new Set();
   wl.addEventListener('invalid',e=>{pxl('form_validation_error',{field:e.target.name,type:Object.keys(e.target.validity).find(k=>e.target.validity[k]&&k!=='valid')||'invalid'});},true);
   wl.addEventListener('submit',e=>{e.preventDefault();
     const d=Object.fromEntries(new FormData(wl)),name=(d.name||'').trim(),email=(d.email||'').trim().toLowerCase(),mobile=(d.mobile||'').trim();
-    pxl('waitlist_submit',Object.assign({name,email,mobile,has_mobile:!!mobile,consent_text:'v1-preorder-updates-only',
+    pxl('waitlist_submit',Object.assign({name,email,mobile,has_mobile:!!mobile,colour:clr.name,colour_slug:clr.slug,colour_hex:clr.hex,consent_text:'v1-preorder-updates-only',
       seconds_to_submit:started?Math.round((performance.now()-t0)/100)/10:null,max_scroll_pct:maxScroll},UTM));
     try{if(ready)posthog.identify(email,{email,name,mobile:mobile||undefined,pixling_waitlist:true});}catch(_){}
-    showReserved(name,email,true);wl.reset();started=false;filled.clear();});
+    showReserved(name,email,true);wl.reset();setColour(clr.slug);started=false;filled.clear();});
   /* pre-order Dino reacts to the form (separate listeners; analytics above untouched) */
   wl.addEventListener('focusin',()=>{clearTimeout(ctaOutT);ctaMood(ctaRest());});
   wl.addEventListener('input',()=>{if(ctaValid()){ctaMood(CTAM.excited);}else ctaMood(CTAM.excited,1100);ctaHop();});
@@ -892,8 +927,12 @@ if(wl){let started=false,t0=0;const filled=new Set();
   wl.addEventListener('invalid',()=>ctaMood(CTAM.surprised,1300),true);
   wl.addEventListener('focusout',()=>{clearTimeout(ctaOutT);ctaOutT=setTimeout(()=>{
     if(!wl.contains(document.activeElement)&&doneBox.hidden){clearTimeout(ctaMoodT);PXL_DINO&&ctaP&&PXL_DINO.set(ctaP,CTAM.idle);}},1500);});
+  /* colour picker: swatch click, hover pre-loads that colour's images, ?colour=sage-green pre-selects (handy for links from social posts) */
+  wl.addEventListener('change',e=>{if(e.target.name==='colour')setColour(e.target.value,{user:true});});
+  wl.addEventListener('pointerover',e=>{const l=e.target.closest&&e.target.closest('.sw'),i=l&&l.querySelector('input');if(i)ctaPre('assets/dino_cta_look_'+i.value+'.webp');});
+  try{const qc=new URLSearchParams(location.search).get('colour');if(qc)setColour(qc);}catch(_){}
   /* returning visitor who already reserved on this browser */
-  try{const r=JSON.parse(localStorage.getItem('pixling_reserved')||'null');if(r&&r.n)showReserved(r.n,'',false);}catch(_){}
+  try{const r=JSON.parse(localStorage.getItem('pixling_reserved')||'null');if(r&&r.n){if(r.c)setColour(r.c);showReserved(r.n,'',false);}}catch(_){}
   /* preview the confirmed state without submitting: open the page with #preview-reserved */
   if(location.hash==='#preview-reserved')showReserved('Sam','you@email.com',true);
 }
